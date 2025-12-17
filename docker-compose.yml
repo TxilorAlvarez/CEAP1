@@ -1,0 +1,38 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fastapi_backend
+    restart: always
+    depends_on:
+      - db
+    environment:
+      # VARIABLES DE ENTORNO DE TU API
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/ceapi_db
+      ENV: production
+    ports:
+      - "8000:8080"   # 8000 en VPS → 8080 dentro del contenedor
+    volumes:
+      - .:/app        # opcional: para desarrollo
+    command: >
+      sh -c "sleep 3 &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8080"
+
+  db:
+    image: postgres:15
+    container_name: postgres_db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: ceapi_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

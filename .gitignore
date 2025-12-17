@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.db
+venv/
+.env
+*.pyc
+*.pyo
+.idea/
+.vscode/
+
+
+# Node / React (para cuando el frontend esté listo)
+node_modules/
+build/
+dist/
+
+# Configs
+.env
+
+server/models/
+*.gguf
